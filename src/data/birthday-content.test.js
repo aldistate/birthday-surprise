@@ -1,0 +1,65 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { birthdayContent as c } from './birthday-content';
+
+// Exact, case-sensitive match per path segment: Windows ignores case, Netlify does not.
+const existsInPublic = (p) => {
+  let dir = path.join(process.cwd(), 'public');
+  for (const segment of p.split('/').filter(Boolean)) {
+    if (!fs.existsSync(dir) || !fs.readdirSync(dir).includes(segment)) return false;
+    dir = path.join(dir, segment);
+  }
+  return true;
+};
+
+// Every place a photo can be configured, so a typo in a path is caught before she sees it.
+const allImages = () => [
+  ...c.gallery.map((g) => g.image),
+  ...c.timeline.filter((t) => t.image).map((t) => t.image.src),
+  c.birthday.image?.src,
+  c.finalMessage.image?.src,
+].filter(Boolean);
+
+describe('birthday content config', () => {
+  it('has the fixed copy from the brief', () => {
+    expect(c.birthdayDate).toBe('31 May 2027');
+    expect(c.opening.title).toBe('For My Dearest Love');
+    expect(c.opening.message).toBe('I have something special prepared just for you.');
+    expect(c.opening.buttonLabel).toBe('Open Your Surprise');
+    expect(c.finalMessage.quote).toBe('If I could choose again, I would still choose you. Every single time.');
+    expect(c.finalMessage.heading).toBe('Happy Birthday, My Love.');
+  });
+
+  it('names are filled in (placeholders until replaced)', () => {
+    expect(c.wifeName.trim()).not.toBe('');
+    expect(c.husbandName.trim()).not.toBe('');
+  });
+
+  it('every configured image exists in public/', () => {
+    const missing = allImages().filter((p) => !p.startsWith('/images/') || !existsInPublic(p));
+    expect(missing).toEqual([]);
+  });
+
+  it('gallery items are complete and have unique ids', () => {
+    expect(c.gallery.length).toBeGreaterThanOrEqual(3);
+    for (const g of c.gallery) {
+      expect(g).toEqual(expect.objectContaining({ id: expect.any(String), image: expect.any(String), caption: expect.any(String), isPlaceholder: expect.any(Boolean) }));
+    }
+    expect(new Set(c.gallery.map((g) => g.id)).size).toBe(c.gallery.length);
+  });
+
+  it('timeline, love reasons and letter have content', () => {
+    expect(c.timeline.length).toBeGreaterThan(0);
+    c.timeline.forEach((t) => expect(t.title && t.date && t.description).toBeTruthy());
+    expect(c.loveReasons.length).toBeGreaterThan(0);
+    expect(new Set(c.loveReasons.map((r) => r.id)).size).toBe(c.loveReasons.length);
+    expect(c.letter.paragraphs.length).toBeGreaterThan(0);
+  });
+
+  it('music file exists when a path is configured', () => {
+    if (c.music.src) expect(existsInPublic(c.music.src), c.music.src).toBe(true);
+    expect(c.music.volume).toBeGreaterThan(0);
+    expect(c.music.volume).toBeLessThanOrEqual(1);
+  });
+});
