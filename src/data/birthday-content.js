@@ -187,23 +187,64 @@ export const birthdayContent = {
       },
     },
     {
-      id: "wedding",
-      date: "[Date]",
-      title: "Our Wedding Day",
-      description: "[What you remember most about that day.]",
+      id: "moment",
+      date: "31 Mei 2025",
+      title: "Foto ketika kita lamaran",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita lamaran",
       image: {
-        src: "/images/placeholders/wedding-placeholder.jpg",
+        src: "/images/fromme/lamaran.jpeg",
+        alt: "Foto ketika kita lamaran",
+        isPlaceholder: false,
+      },
+    },
+    {
+      id: "moment",
+      date: "25 Maret 2026",
+      title: "Foto ketika kita pas foto bareng untuk berkas nikah",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita pas foto bareng untuk berkas nikah",
+      image: {
+        src: "/images/fromme/foto lucu.jpg",
+        alt: "Foto ketika kita pas foto bareng untuk berkas nikah",
+        isPlaceholder: false,
+      },
+    },
+    {
+      id: "moment",
+      date: "25 April 2026",
+      title: "Foto Prewedding kita",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto prewedding kita",
+      image: {
+        src: "/images/fromme/prewed.jpeg",
+        alt: "Foto Prewedding kita",
+        isPlaceholder: false,
+      },
+    },
+    {
+      id: "wedding",
+      date: "06 Juni 2026",
+      title: "Our Wedding Day",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita menikah",
+      image: {
+        src: "/images/fromme/nikah.JPG",
         alt: "A wedding ring resting on a bouquet of white and pink roses",
-        isPlaceholder: true,
+        isPlaceholder: false,
       },
     },
     {
       id: "treasure",
-      date: "[Date]",
-      title: "[Another memory you treasure]",
+      date: null,
+      title: "Menikmati Ibadah Bersama",
       description:
         "[A trip, a home, a quiet ordinary day — anything that is yours.]",
-      image: null,
+      image: {
+        src: "/images/fromme/bersama.jpeg",
+        alt: "Menikmati Ibadah Bersama",
+        isPlaceholder: false,
+      },
     },
     {
       id: "today",
@@ -246,9 +287,9 @@ export const birthdayContent = {
     heading: "Happy Birthday, My Wife.",
     // signature: husbandName,
     image: {
-      src: "/images/placeholders/closing-placeholder.jpg",
+      src: "/images/fromme/2.jpeg",
       alt: "Silhouette of a couple embracing against a bright sunset",
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
   },
 
