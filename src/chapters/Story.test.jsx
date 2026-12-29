@@ -11,7 +11,7 @@ describe('Chapter 4 — Our Story', () => {
     setup();
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual(timeline.map((t) => t.title));
-    timeline.forEach((t) => expect(screen.getAllByText(t.date).length).toBeGreaterThan(0));
+    timeline.filter((t) => t.date).forEach((t) => expect(screen.getAllByText(t.date).length).toBeGreaterThan(0));
     timeline.forEach((t) => expect(screen.getByText(t.description)).toBeInTheDocument());
   });
 

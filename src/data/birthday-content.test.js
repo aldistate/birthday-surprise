@@ -27,11 +27,20 @@ describe('birthday content config', () => {
     expect(c.opening.title).toBe('For My Dearest Love');
     expect(c.opening.message).toBe('I have something special prepared just for you.');
     expect(c.opening.buttonLabel).toBe('Open Your Surprise');
-    expect(c.finalMessage.quote).toBe('If I could choose again, I would still choose you. Every single time.');
-    expect(c.finalMessage.heading).toBe('Happy Birthday, My Love.');
   });
 
-  it('names are filled in (placeholders until replaced)', () => {
+  it('has no [placeholder] text left for her to find', () => {
+    const texts = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(texts) : []);
+    expect(texts(c).filter((t) => /\[.*\]/s.test(t))).toEqual([]);
+  });
+
+  it('describes every photo, each in its own words', () => {
+    const alts = [...c.gallery, ...c.timeline.map((t) => t.image), c.birthday.image, c.finalMessage.image].filter(Boolean).map((i) => i.alt?.trim());
+    expect(alts.every(Boolean)).toBe(true);
+    expect(new Set(alts).size).toBe(alts.length);
+  });
+
+  it('names are filled in', () => {
     expect(c.wifeName.trim()).not.toBe('');
     expect(c.husbandName.trim()).not.toBe('');
   });
@@ -51,7 +60,7 @@ describe('birthday content config', () => {
 
   it('timeline, love reasons and letter have content', () => {
     expect(c.timeline.length).toBeGreaterThan(0);
-    c.timeline.forEach((t) => expect(t.title && t.date && t.description).toBeTruthy());
+    c.timeline.forEach((t) => expect(t.title && t.description).toBeTruthy()); // date is optional
     expect(c.loveReasons.length).toBeGreaterThan(0);
     expect(new Set(c.loveReasons.map((r) => r.id)).size).toBe(c.loveReasons.length);
     expect(c.letter.paragraphs.length).toBeGreaterThan(0);

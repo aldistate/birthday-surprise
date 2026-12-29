@@ -36,14 +36,13 @@ Untuk melihat versi produksi: `npm run build` lalu `npm run preview`.
 ## Mengisi konten pribadi
 
 **Semua teks, foto, dan musik ada di satu file: `src/data/birthday-content.js`.**
-Teks dalam `[kurung siku]` adalah placeholder yang perlu Anda ganti:
+Semua teks sudah terisi dan bisa Anda ubah kapan saja:
 
 - `wifeName`, `husbandName` (dipakai otomatis di ucapan, surat, dan tanda tangan)
 - `birthday.message` — ucapan setelah lilin ditiup
 - `gallery` — foto, caption, tanggal (opsional)
-- `timeline` — tanggal dan cerita. Hanya hal yang pasti yang sudah terisi (*The Day We Met*,
-  *Our Wedding Day*, ulang tahun 31 May 2027); sisanya placeholder.
-- `loveReasons` — isi kartu Chapter 5
+- `timeline` — tanggal (`null` jika tidak diketahui), judul, cerita, foto opsional
+- `loveReasons` — isi kartu Chapter 5 (kalimat pendek pertama menjadi judulnya)
 - `letter.paragraphs` — isi surat Chapter 6
 - `music.src` — lagu latar
 
@@ -53,12 +52,13 @@ time."*) sudah terpasang, dan juga bisa diubah di file yang sama.
 Panduan foto & musik (lokasi, ukuran, lisensi placeholder, cara mengganti):
 **[docs/ASSET-GUIDE.md](docs/ASSET-GUIDE.md)**.
 
-Setelah mengedit, jalankan `npm test`: tes akan memberi tahu jika ada path foto/musik yang salah.
+Setelah mengedit, jalankan `npm test`: tes akan memberi tahu jika ada path foto/musik yang
+salah atau teks `[kurung siku]` yang belum selesai.
 
 ## Pengujian
 
 ```bash
-npm test            # 62 unit/component test (Vitest + Testing Library)
+npm test            # 64 unit/component test (Vitest + Testing Library)
 npm run test:e2e    # 16 browser test di Microsoft Edge (Playwright): 8 skenario × ukuran HP & desktop
 ```
 

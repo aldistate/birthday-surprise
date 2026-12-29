@@ -3,7 +3,7 @@
  *  A Little World Made for You — every personal word, photo and song lives here.
  *  This is the only file you need to edit. No component or style has to change.
  *
- *  • Text in [square brackets] is a placeholder: replace it with your own words.
+ *  • Not finished with a line yet? Leave it in [square brackets]: npm test lists it.
  *  • Photos: copy your files into  public/images/memories/  and point `image`/`src`
  *    to "/images/memories/<file>.jpg", then set isPlaceholder: false
  *    (the small "Placeholder photo" label disappears by itself).
@@ -35,13 +35,14 @@ export const birthdayContent = {
     wishButton: "I've made my wish",
     blowPrompt: "Now, blow out the candle.",
     message: [
-      "[Your birthday message — what you wish for her on this day.]",
-      "[A second line if you like, or delete this one.]",
+      "Happy birthday, sweetheart. This is the first one I get to celebrate as your husband, and I can't think of a greater privilege.",
+      "I thank God for the day you were born, and for every day He has let me spend with you. You mean more to me than I know how to say.",
+      "I pray this next year of your life is gentle with you: that you stay healthy, that your heart feels light, and that the things you have quietly been hoping for find their way to you. Whatever comes, I'll be right here, loving you and cheering you on.",
     ],
-    signature: `With all my love, ${husbandName}, your husband.`,
+    signature: `With all my love, your husband, ${husbandName}`,
     image: {
       src: "/images/placeholders/birthday-placeholder.jpg",
-      alt: "A white and pink birthday cake with a single lit candle",
+      alt: "A birthday cake in soft pink and white, ringed with red berries, with one candle lit for you",
       isPlaceholder: false,
     },
   },
@@ -51,230 +52,257 @@ export const birthdayContent = {
     {
       id: "memory-01",
       image: "/images/fromme/ragunan.jpeg",
-      alt: "A couple holding hands while walking through a zoo",
+      alt: "The two of us arm in arm at the zoo, you holding up a peace sign, with a giraffe behind us",
       caption:
-        "Ini kita pertama kali ke jakarta, dan kamu pingin banget ke ragunan. Aku seneng banget bisa nemenin kamu kesana, dan aku seneng banget bisa liat kamu senyum-senyum sendiri waktu kita liat hewan-hewan lucu disana.",
-      date: "09 Desember 2023",
+        "Our first trip to Jakarta, and all you wanted was Ragunan Zoo. You smiled at the animals. I smiled at you.",
+      date: "9 December 2023",
       isPlaceholder: false,
     },
     {
       id: "memory-02",
       image: "/images/fromme/gunung 2.jpeg",
-      alt: "A mountain landscape at sunrise",
+      alt: "The two of us in hiking clothes, looking at each other across a wooden welcome sign at Pondok Saladah",
       caption:
-        "Ini kita pertama kali naik gunung bareng, dan kamu seneng banget. Aku seneng banget bisa nemenin kamu kesana walaupun kita sempat kecapean, tapi semua terbayarkan ketika kita sampai di atas.",
-      date: "15 Juni 2023",
+        "Our first mountain together. Tired legs, no signal, and a sign promising a better connection. I was already looking at mine.",
+      date: "15 June 2023",
       isPlaceholder: false,
     },
     {
       id: "memory-03",
       image: "/images/fromme/photobooth.jpeg",
-      alt: "A couple posing in a photobooth with silly props",
+      alt: "Two photobooth strips held up together, with me in a toothy green hat and you smiling next to me",
       caption:
-        "Ini kita pertama kali foto bareng di photobooth, dan kamu seneng banget. Aku seneng banget bisa liat kamu senyum-senyum sendiri waktu kita liat hasil fotonya.",
-      date: "24 Desember 2023",
+        "Our first photobooth together. I wore the silly hat, you smiled at every print, and I still think I got the better deal.",
+      date: "24 December 2023",
       isPlaceholder: false,
     },
     {
       id: "memory-04",
       image: "/images/fromme/foto pas lamaran.jpeg",
-      alt: "engaged couple holding hands in a romantic setting",
+      alt: "You in a blush pink dress with a bouquet, standing with me in a batik shirt in front of red and green leaves",
       caption:
-        "Foto ini diambil pas kita lamaran, dan kamu seneng banget. Aku seneng banget bisa liat kamu senyum-senyum sendiri waktu kita liat hasil fotonya.",
-      date: "31 Mei 2025",
+        "The day we got engaged. Flowers in your hands, a ring on your finger, and a happiness neither of us could hide.",
+      date: "31 May 2025",
       isPlaceholder: false,
     },
     {
       id: "memory-05",
       image: "/images/fromme/istri bersama orang tua.jpeg",
-      alt: "A couple posing with family members in a cozy living room",
+      alt: "You in your engagement dress, holding a birthday cake between your father and mother",
       caption:
-        "Foto ini diambil pas kita lamaran sekaligus mengucapkan selamat ulang tahun buat kamu.",
-      date: "31 Mei 2025",
+        "It was your birthday too. A cake in your hands, your mother and father beside you, and so much joy for a single day.",
+      date: "31 May 2025",
       isPlaceholder: false,
     },
     {
       id: "memory-06",
       image: "/images/fromme/couple outfit.jpeg",
-      alt: "A couple in matching outfits standing together",
+      alt: "Our reflection in an arched wooden mirror, both of us in sage green shirts, as you take the photo",
       caption:
-        "Ini kita pertama kali pakai couple outfit, dan kamu terlihat cantik banget. Aku seneng banget bisa liat kamu senyum-senyum sendiri waktu kita liat hasil fotonya.",
-      date: "29 Juli 2023",
+        "Our first matching outfits. You looked so beautiful that I was just happy to be the other half of the set.",
+      date: "29 July 2023",
       isPlaceholder: false,
     },
   ],
 
-  // Chapter 4 — Our Story. Only what is certain is filled in; replace every [bracket].
+  // Chapter 4 — Our Story. A moment without a known date can keep date: null.
   timeline: [
     {
       id: "met",
-      date: "07 Agustus 2014",
-      title: "The Day We Met",
+      date: "7 August 2014",
+      title: "The Day I Met You",
       description:
-        "Tolong dong bantu saya untuk menulis deskripsi ini, bahwasanya saya dan istri pertama bertemu pada kelas 1 SMA di sekolah",
+        "We were in our first year of high school, two students among so many. I didn't know it yet, but I had just met my wife.",
       image: null,
     },
     {
       id: "moment",
-      date: "19 Agustus 2015",
-      title: "Foto pertama kita foto ketika acara 17 agustus di sekolah",
+      date: "19 August 2015",
+      title: "Our Very First Photo",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto pertama kita berdua ketika acara 17 agustus di sekolah",
+        "Our school's 17 August celebration, a wall full of paper boats, and the two of us side by side. It was a simple day, and sharing it with you was my favorite part. Every photo of us since then began with this one.",
       image: {
         src: "/images/fromme/19 Agustus 2015.jpg",
-        alt: "Foto pertama kita foto ketika acara 17 agustus di sekolah",
+        alt: "The two of us as students in front of a colorful wall of paper boats, a small red and white flag on your cheek",
         isPlaceholder: false,
       },
     },
     {
       id: "moment",
-      date: "03 Desember 2017",
-      title: "Foto ketika aku ulang tahun dan kita makan malam bareng",
+      date: "3 December 2017",
+      title: "The Best Part of My Birthday",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika aku ulang tahun dan kita makan malam bareng",
+        "Dinner together on my birthday, and this photo under the lights. People always ask what you want for your birthday. That night, what I wanted was already standing next to me.",
       image: {
         src: "/images/fromme/03 Desember 2017.jpg",
-        alt: "Foto ketika aku ulang tahun dan kita makan malam bareng",
+        alt: "My arm around your shoulders at night, with warm lights glowing in the trees above us",
         isPlaceholder: false,
       },
     },
     {
       id: "moment",
-      date: "03 Oktober 2020",
-      title: "Foto ketika kita ke pantai pandan",
+      date: "3 October 2020",
+      title: "You, Me, and Pandan Beach",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita ke pantai pandan",
+        "We went to the beach, and somehow the sea didn't make it into the photo. There are woven lamps, a surfboard, even a cactus, and the two of us in the middle of it all. I wouldn't change a thing.",
       image: {
         src: "/images/fromme/03 Oktober 2020.jpg",
-        alt: "Foto ketika kita ke pantai pandan",
+        alt: "The two of us sitting close together at a white-tiled counter, under woven lamps, with a surfboard nearby",
         isPlaceholder: false,
       },
     },
     {
       id: "moment",
-      date: "12 Juli 2021",
-      title: "Foto ketika kita touring ke pantai bugel di tanjung lesung",
+      date: "12 July 2021",
+      title: "The Road to Tanjung Lesung",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita touring ke pantai bugel di tanjung lesung",
+        "A road trip to Bugel Beach, a cloudy sky, and a tree without a single leaf. Then you held my arm and smiled, and the whole place looked warmer. I would take any road with you.",
       image: {
         src: "/images/fromme/12 Juli 2021.jpg",
-        alt: "Foto ketika kita touring ke pantai bugel di tanjung lesung",
+        alt: "The two of us on a rocky beach beside a bare tree, your hand on my arm and the sea behind us",
         isPlaceholder: false,
       },
     },
     {
       id: "moment",
-      date: "22 Juni 2022",
-      title: "foto ketika kamu wisuda",
+      date: "22 June 2022",
+      title: "So Proud of You",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kamu wisuda",
+        "Your name on the sash, your degree beside it, and the calm smile of someone who earned every bit of it. I was so proud of you that day. I still am.",
       image: {
         src: "/images/fromme/22 Juni 2022 2.jpeg",
-        alt: "Foto ketika kamu wisuda",
+        alt: "You in your graduation sash, smiling softly in front of a red brick wall",
         isPlaceholder: false,
       },
     },
     {
       id: "moment",
-      date: "22 Juni 2022",
-      title: "foto ketika kamu wisuda dan foto bersama keluarga",
+      date: "22 June 2022",
+      title: "The People Who Loved You First",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kamu wisuda dan foto bersama keluarga",
+        "The same day, with your family around you. They loved you long before I did, and they raised the woman I love. I will always be grateful to them for that.",
       image: {
         src: "/images/fromme/22 Juni 2022.jpeg",
-        alt: "Foto ketika kamu wisuda dan foto bersama keluarga",
+        alt: "You and your family standing together in front of the graduation banner",
         isPlaceholder: false,
       },
     },
     {
       id: "moment",
-      date: "31 Mei 2025",
-      title: "Foto ketika kita lamaran",
+      date: "31 May 2025",
+      title: "A Promise on Your Birthday",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita lamaran",
+        "We got engaged on your birthday, so now the date holds two reasons to be thankful. Our faces are blurred in this photo and only the rings are clear. I like it that way. The promise was the part that mattered.",
       image: {
         src: "/images/fromme/lamaran.jpeg",
-        alt: "Foto ketika kita lamaran",
+        alt: "Our hands side by side showing our engagement rings, our faces softly blurred behind them",
         isPlaceholder: false,
       },
     },
     {
       id: "moment",
-      date: "25 Maret 2026",
-      title: "Foto ketika kita pas foto bareng untuk berkas nikah",
+      date: "25 March 2026",
+      title: "The Not-So-Official Photo",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita pas foto bareng untuk berkas nikah",
+        "We were having our photos taken for the marriage papers: white shirts, blue backdrop, everything very official. Then came this one, with your arms around me and your chin on my head. No form has a box for how happy that felt.",
       image: {
         src: "/images/fromme/foto lucu.jpg",
-        alt: "Foto ketika kita pas foto bareng untuk berkas nikah",
+        alt: "You hugging me from behind with your chin on my head, both of us in white shirts against a blue backdrop",
         isPlaceholder: false,
       },
     },
     {
       id: "moment",
       date: "25 April 2026",
-      title: "Foto Prewedding kita",
+      title: "Almost Husband and Wife",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto prewedding kita",
+        "Our prewedding photos, with six weeks left to go. I look very serious here. I think I was still taking in the fact that the woman in that chair was about to become my wife.",
       image: {
         src: "/images/fromme/prewed.jpeg",
-        alt: "Foto Prewedding kita",
+        alt: "You seated with a bouquet and me standing at your side, both of us in black, a warm light glowing behind us",
         isPlaceholder: false,
       },
     },
     {
       id: "wedding",
-      date: "06 Juni 2026",
-      title: "Our Wedding Day",
+      date: "6 June 2026",
+      title: "The Day You Became My Wife",
       description:
-        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita menikah",
+        "You, all in white, holding up our marriage books. Me, caught mid-laugh. I could write pages about that day, and my face in this photo would still say it better.",
       image: {
         src: "/images/fromme/nikah.JPG",
-        alt: "A wedding ring resting on a bouquet of white and pink roses",
+        alt: "The two of us in white wedding clothes, me laughing and you smiling at me as you hold up our green marriage books",
         isPlaceholder: false,
       },
     },
     {
       id: "treasure",
       date: null,
-      title: "Menikmati Ibadah Bersama",
+      title: "Side by Side in Worship",
       description:
-        "[A trip, a home, a quiet ordinary day — anything that is yours.]",
+        "Of everything we share, this is what I treasure most: worshipping together, and thanking God for the same blessings. The rest is as simple as this photo. Your head on my shoulder, and nowhere else I need to be.",
       image: {
         src: "/images/fromme/bersama.jpeg",
-        alt: "Menikmati Ibadah Bersama",
+        alt: "A close-up selfie of the two of us, your head resting on my shoulder",
         isPlaceholder: false,
       },
     },
     {
       id: "today",
       date: "31 May 2027",
-      title: "Your Birthday",
-      description: "[What you hope the year ahead holds for her.]",
+      title: "Today, We Celebrate You",
+      description:
+        "Every date above led here, to you. I hope the year ahead is full of laughter, good surprises, and days worthy of a place in this story. I want to be there for every one of them.",
       image: null,
     },
   ],
 
   // Chapter 5 — Things I Love About You (add or remove cards freely)
+  // The first short sentence of each note is its title.
   loveReasons: [
-    { id: "reason-01", message: "[Something about her smile]" },
-    { id: "reason-02", message: "[A habit of hers you secretly adore]" },
-    { id: "reason-03", message: "[How she makes ordinary days feel special]" },
+    {
+      id: "reason-01",
+      message:
+        "That quiet smile. Something small delights you, you smile to yourself, and I forget what I was about to say.",
+    },
+    {
+      id: "reason-02",
+      message:
+        "Your kindness. I have been on the receiving end of it for years, and I still don't take it for granted.",
+    },
+    {
+      id: "reason-03",
+      message:
+        "Your laughter. I will gladly look ridiculous for the rest of my life if that is what it takes to hear it.",
+    },
     {
       id: "reason-04",
-      message: "[Something she does that no one else notices]",
+      message:
+        "The calm of being with you. We don't have to go anywhere or say a word. Having you near is already enough.",
     },
-    { id: "reason-05", message: "[What you admire most about her]" },
-    { id: "reason-06", message: "[The reason you would choose her again]" },
+    {
+      id: "reason-05",
+      message:
+        "Coming home to you. Whatever kind of day it has been, the best part is knowing you are at the end of it.",
+    },
+    {
+      id: "reason-06",
+      message:
+        "Calling you my wife. I have known your name since high school, and nothing I have ever called you sounds better than this.",
+    },
   ],
 
   // Chapter 6 — A Letter from My Heart
   letter: {
     greeting: `My dearest ${wifeName},`,
     paragraphs: [
-      "[Begin your letter here — perhaps with what this day means to you.]",
-      "[Share a memory only the two of you know, in your own words.]",
-      "[Tell her what you hope for her, and for the two of you, in the year ahead.]",
+      "Some things are easier to write than to say out loud, so I'm putting them here, where you can read them slowly and come back to them whenever you like. The first one is simple. I love you, and I am grateful for you every day.",
+      "We were teenagers when we met. Since then I have watched you grow from the girl I knew at school into the woman I married. I've stood with you on a beach, on a mountain, and at our wedding, and what made me happy was the same each time. It was having you there.",
+      "Thank you for sharing your life with me. I don't only mean the big days. I mean the ordinary ones too, the ones nobody takes photos of. Those have become some of my favorites, because they are ours.",
+      "I am still learning how to be a good husband, and I won't always get it right. But I promise to keep learning. To listen better, to be patient, to say sorry when I should, and to take good care of the heart you trusted me with.",
+      "There will be hard days for both of us. When they come, lean on me, and let me lean on you. I think that is how two people grow stronger, by never having to carry things alone. And when the days are good, let's go somewhere new, take too many photos, and keep adding to this little world I made for you.",
+      "Happy birthday, my love. Two years ago today we made each other a promise, and now we get to keep it every day. I pray that God keeps you safe, gives you more joy than you ask for, and lets me celebrate every birthday still to come with you.",
+      "On this day, the world got you. Years later, somehow, so did I. I will never stop being thankful for that.",
     ],
     closing: "Forever yours,",
     signature: husbandName,
@@ -283,12 +311,12 @@ export const birthdayContent = {
   // Chapter 7 — Forever and Always
   finalMessage: {
     quote:
-      "If I could choose again, I would still choose you. Every single time.",
+      "If I could choose again, I would still choose you. Every single time. And I can't wait for the years we haven't lived yet.",
     heading: "Happy Birthday, My Wife.",
-    // signature: husbandName,
+    signature: "The boy you met in high school",
     image: {
       src: "/images/fromme/2.jpeg",
-      alt: "Silhouette of a couple embracing against a bright sunset",
+      alt: "Four playful selfies of you, each one decorated with the words “you are loved and you’re worth it”",
       isPlaceholder: false,
     },
   },

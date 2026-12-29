@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { birthdayContent as content } from '../src/data/birthday-content.js';
 
 const KEY = 'alwmfy:progress:v1';
 const heading = (page, name) => page.getByRole('heading', { level: 1, name });
@@ -57,7 +58,7 @@ test('the whole surprise, from envelope to forever', async ({ page }, testInfo) 
   await page.getByRole('button', { name: "I've made my wish" }).click();
   await page.getByRole('button', { name: 'Blow out the candle' }).click();
   await expect(page.getByTestId('confetti')).toBeAttached();
-  await expect(page.getByText('[Your birthday message', { exact: false })).toBeVisible();
+  await expect(page.getByText(content.birthday.message[0])).toBeVisible();
   await expectNoSidewaysScroll(page);
   await page.waitForTimeout(1500);
   await screenshot(page, testInfo, '2-birthday');
@@ -71,7 +72,6 @@ test('the whole surprise, from envelope to forever', async ({ page }, testInfo) 
   await expect
     .poll(() => page.evaluate(() => [...document.querySelectorAll('main li img')].map((i) => i.complete && i.naturalWidth > 0)))
     .toEqual([true, true, true, true, true, true]);
-  await expect(page.getByText('Placeholder photo').first()).toBeVisible();
   await expectNoSidewaysScroll(page);
   await screenshot(page, testInfo, '3-memories');
 
@@ -85,7 +85,7 @@ test('the whole surprise, from envelope to forever', async ({ page }, testInfo) 
   await viewer.getByRole('button', { name: 'Previous photo' }).click();
   await expect(viewer.getByText('6 / 6')).toBeVisible();
   // swipe left = next (wraps 6 → 1)
-  const current = viewer.getByRole('img', { name: 'Old handwritten letters beside a candle' }); // photo 6; photo 1 may still be fading out
+  const current = viewer.getByRole('img', { name: content.gallery.at(-1).alt }); // photo 6; photo 1 may still be fading out
   await page.waitForTimeout(500);
   const box = await current.boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -101,7 +101,7 @@ test('the whole surprise, from envelope to forever', async ({ page }, testInfo) 
   // Chapter 4 — timeline
   await nextChapter(page);
   await expect(heading(page, 'Our Story')).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(5);
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(content.timeline.length);
   await expectNoSidewaysScroll(page);
   await screenshot(page, testInfo, '4-story');
 
@@ -118,9 +118,9 @@ test('the whole surprise, from envelope to forever', async ({ page }, testInfo) 
   // Chapter 6 — typewriter + skip
   await nextChapter(page);
   await expect(heading(page, 'A Letter from My Heart')).toBeVisible();
-  await expect(page.getByTestId('typed-letter')).not.toContainText('[Tell her what you hope');
+  await expect(page.getByTestId('typed-letter')).not.toContainText(content.letter.paragraphs.at(-1));
   await page.getByRole('button', { name: 'Skip animation' }).click();
-  await expect(page.getByTestId('typed-letter')).toContainText('[Tell her what you hope');
+  await expect(page.getByTestId('typed-letter')).toContainText(content.letter.paragraphs.at(-1));
   await expect(page.getByText('Forever yours,').last()).toBeVisible();
   await expectNoSidewaysScroll(page);
   await screenshot(page, testInfo, '6-letter');
@@ -188,10 +188,10 @@ test.describe('small phones (360 px)', () => {
       await startAt(page, i);
       await expect(heading(page, title)).toBeVisible();
       if (i === 1) {
-        await page.getByText('[Her Name]').evaluate((el) => (el.textContent = 'Anastasia Kusumawardhani Prameswari-Wijayakusuma'));
+        await page.getByText(content.wifeName).evaluate((el) => (el.textContent = 'Anastasia Kusumawardhani Prameswari-Wijayakusuma'));
       }
       if (i === 2) {
-        await page.getByText('[Caption — where were we?]').evaluate((el) => (el.textContent = 'Honeymoon-in-Labuan-Bajo-the-unforgettable-evening'));
+        await page.getByText(content.gallery[0].caption).evaluate((el) => (el.textContent = 'Honeymoon-in-Labuan-Bajo-the-unforgettable-evening'));
       }
       await expectNoSidewaysScroll(page);
     }
@@ -208,7 +208,7 @@ test.describe('long love notes on a 360 px phone', () => {
     await expect(heading(page, 'Things I Love About You')).toBeVisible();
     const long =
       'The way you hum while you cook, how you remember every little thing about the people you love, and how calm I feel the moment you hold my hand. I notice it every single day.';
-    await page.getByText('[Something about her smile]').evaluate((el, text) => (el.textContent = text), long);
+    await page.getByText(content.loveReasons[0].message).evaluate((el, text) => (el.textContent = text), long);
     const card = page.getByRole('button', { name: /^Love note 1/ });
     await card.click();
     await page.waitForTimeout(1000);
@@ -222,7 +222,7 @@ test.describe('long love notes on a 360 px phone', () => {
 });
 
 test('a missing photo or music file never breaks the page', async ({ page }) => {
-  await page.route('**/memory-placeholder-01.jpg', (r) => r.fulfill({ status: 404, body: '' }));
+  await page.route(`**${encodeURI(content.gallery[0].image)}`, (r) => r.fulfill({ status: 404, body: '' }));
   await page.route('**/music/**', (r) => r.fulfill({ status: 404, body: '' }));
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
@@ -230,7 +230,7 @@ test('a missing photo or music file never breaks the page', async ({ page }) => 
   await startAt(page, 2);
   await expect(heading(page, 'Our Beautiful Memories')).toBeVisible();
   await expect(page.getByText('photo coming soon')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Pink peonies in a glass vase' })).toBeVisible();
+  await expect(page.getByRole('img', { name: content.gallery[0].alt })).toBeVisible();
 
   await page.getByRole('button', { name: 'Next chapter' }).click(); // first tap tries the (missing) music
   await expect(heading(page, 'Our Story')).toBeVisible();
@@ -267,11 +267,11 @@ test.describe('reduced motion', () => {
     await startAt(page, 1);
     await page.getByRole('button', { name: "I've made my wish" }).click();
     await page.getByRole('button', { name: 'Blow out the candle' }).click();
-    await expect(page.getByText('[Your birthday message', { exact: false })).toBeVisible();
+    await expect(page.getByText(content.birthday.message[0])).toBeVisible();
     await expect(page.getByTestId('confetti')).toHaveCount(0);
 
     await startAt(page, 5);
-    await expect(page.getByTestId('typed-letter')).toContainText('[Tell her what you hope');
+    await expect(page.getByTestId('typed-letter')).toContainText(content.letter.paragraphs.at(-1));
     await expect(page.getByRole('button', { name: 'Skip animation' })).toHaveCount(0);
     expect(problems).toEqual([]);
   });
