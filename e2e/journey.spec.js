@@ -222,15 +222,20 @@ test.describe('long love notes on a 360 px phone', () => {
 });
 
 test('a missing photo or music file never breaks the page', async ({ page }) => {
-  await page.route(`**${encodeURI(content.gallery[0].image)}`, (r) => r.fulfill({ status: 404, body: '' }));
+  // no small copies at all: photo 1 still has its original, photo 2 has nothing left
+  await page.route('**/images/optimized/**', (r) => r.fulfill({ status: 404, body: '' }));
+  await page.route(`**${encodeURI(content.gallery[1].image)}`, (r) => r.fulfill({ status: 404, body: '' }));
   await page.route('**/music/**', (r) => r.fulfill({ status: 404, body: '' }));
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
 
   await startAt(page, 2);
   await expect(heading(page, 'Our Beautiful Memories')).toBeVisible();
-  await expect(page.getByText('photo coming soon')).toBeVisible();
-  await expect(page.getByRole('img', { name: content.gallery[0].alt })).toBeVisible();
+  const original = page.getByRole('img', { name: content.gallery[0].alt });
+  await expect.poll(() => original.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('img', { name: content.gallery[1].alt }).scrollIntoViewIfNeeded();
+  await expect(page.getByText('photo coming soon')).toHaveCount(1);
+  await expect(page.getByRole('img', { name: content.gallery[1].alt })).toBeVisible();
 
   await page.getByRole('button', { name: 'Next chapter' }).click(); // first tap tries the (missing) music
   await expect(heading(page, 'Our Story')).toBeVisible();

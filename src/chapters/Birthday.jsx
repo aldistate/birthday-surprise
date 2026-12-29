@@ -21,8 +21,12 @@ export default function Birthday({ number }) {
   useEffect(() => {
     if (phase !== 'done') return undefined;
     const timer = setTimeout(() => {
-      messageRef.current?.scrollIntoView?.({ behavior: celebrate ? 'smooth' : 'auto', block: 'center' });
-      messageRef.current?.focus({ preventScroll: true });
+      const card = messageRef.current;
+      if (!card) return;
+      // on a phone the card is taller than the screen: start at its top, not in the middle of the message
+      const block = card.offsetHeight > window.innerHeight ? 'start' : 'center';
+      card.scrollIntoView?.({ behavior: celebrate ? 'smooth' : 'auto', block });
+      card.focus({ preventScroll: true });
     }, 900);
     return () => clearTimeout(timer);
   }, [phase, celebrate]);
@@ -43,7 +47,7 @@ export default function Birthday({ number }) {
       </div>
 
       <div className="relative mx-auto mt-8 w-[min(70vw,270px)]">
-        <Cake lit={phase !== 'done'} className="w-full drop-shadow-[0_18px_24px_rgb(89_70_74/0.12)]" />
+        <Cake lit={phase !== 'done'} className="w-full" />
         {phase === 'blow' && (
           <button
             type="button"
@@ -82,11 +86,11 @@ export default function Birthday({ number }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="paper relative mx-auto -mt-16 grid max-w-3xl items-center gap-8 rounded-2xl p-7 text-left shadow-[var(--shadow-card)] outline-none ring-1 ring-gold/20 sm:p-10 md:grid-cols-[210px_1fr]"
+            className="paper relative mx-auto -mt-16 grid scroll-mt-[calc(env(safe-area-inset-top)+1.5rem)] max-w-3xl items-center gap-8 rounded-2xl p-7 text-left shadow-[var(--shadow-card)] outline-none ring-1 ring-gold/20 sm:p-10 md:grid-cols-[210px_1fr]"
           >
             {birthday.image && (
               <figure className="polaroid mx-auto w-[min(60vw,210px)] -rotate-3">
-                <Photo src={birthday.image.src} alt={birthday.image.alt} isPlaceholder={birthday.image.isPlaceholder} className="aspect-[4/5] bg-blush/40" />
+                <Photo src={birthday.image.src} alt={birthday.image.alt} isPlaceholder={birthday.image.isPlaceholder} priority sizes="210px" className="aspect-[4/5] bg-blush/40" />
               </figure>
             )}
             <div>

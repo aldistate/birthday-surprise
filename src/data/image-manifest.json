@@ -1,0 +1,157 @@
+{
+  "/images/fromme/ragunan.jpeg": {
+    "base": "/images/optimized/fromme-ragunan",
+    "widths": [
+      480,
+      1080,
+      1600
+    ],
+    "bytes": 1831224
+  },
+  "/images/fromme/gunung 2.jpeg": {
+    "base": "/images/optimized/fromme-gunung-2",
+    "widths": [
+      480,
+      900
+    ],
+    "bytes": 307520
+  },
+  "/images/fromme/photobooth.jpeg": {
+    "base": "/images/optimized/fromme-photobooth",
+    "widths": [
+      480,
+      987
+    ],
+    "bytes": 99161
+  },
+  "/images/fromme/foto pas lamaran.jpeg": {
+    "base": "/images/optimized/fromme-foto-pas-lamaran",
+    "widths": [
+      480,
+      720
+    ],
+    "bytes": 237323
+  },
+  "/images/fromme/istri bersama orang tua.jpeg": {
+    "base": "/images/optimized/fromme-istri-bersama-orang-tua",
+    "widths": [
+      480,
+      651
+    ],
+    "bytes": 86881
+  },
+  "/images/fromme/couple outfit.jpeg": {
+    "base": "/images/optimized/fromme-couple-outfit",
+    "widths": [
+      480,
+      935
+    ],
+    "bytes": 150543
+  },
+  "/images/fromme/19 Agustus 2015.jpg": {
+    "base": "/images/optimized/fromme-19-agustus-2015",
+    "widths": [
+      480,
+      640
+    ],
+    "bytes": 55515
+  },
+  "/images/fromme/03 Desember 2017.jpg": {
+    "base": "/images/optimized/fromme-03-desember-2017",
+    "widths": [
+      480,
+      1080
+    ],
+    "bytes": 241266
+  },
+  "/images/fromme/03 Oktober 2020.jpg": {
+    "base": "/images/optimized/fromme-03-oktober-2020",
+    "widths": [
+      480,
+      1080
+    ],
+    "bytes": 142582
+  },
+  "/images/fromme/12 Juli 2021.jpg": {
+    "base": "/images/optimized/fromme-12-juli-2021",
+    "widths": [
+      480,
+      1080
+    ],
+    "bytes": 217711
+  },
+  "/images/fromme/22 Juni 2022 2.jpeg": {
+    "base": "/images/optimized/fromme-22-juni-2022-2",
+    "widths": [
+      480,
+      901
+    ],
+    "bytes": 231480
+  },
+  "/images/fromme/22 Juni 2022.jpeg": {
+    "base": "/images/optimized/fromme-22-juni-2022",
+    "widths": [
+      480,
+      901
+    ],
+    "bytes": 332627
+  },
+  "/images/fromme/lamaran.jpeg": {
+    "base": "/images/optimized/fromme-lamaran",
+    "widths": [
+      480,
+      960
+    ],
+    "bytes": 154110
+  },
+  "/images/fromme/foto lucu.jpg": {
+    "base": "/images/optimized/fromme-foto-lucu",
+    "widths": [
+      480,
+      1080,
+      1600
+    ],
+    "bytes": 1818974
+  },
+  "/images/fromme/prewed.jpeg": {
+    "base": "/images/optimized/fromme-prewed",
+    "widths": [
+      480,
+      1023
+    ],
+    "bytes": 125800
+  },
+  "/images/fromme/nikah.JPG": {
+    "base": "/images/optimized/fromme-nikah",
+    "widths": [
+      480,
+      1080,
+      1600
+    ],
+    "bytes": 12094672
+  },
+  "/images/fromme/bersama.jpeg": {
+    "base": "/images/optimized/fromme-bersama",
+    "widths": [
+      480,
+      1080,
+      1600
+    ],
+    "bytes": 741076
+  },
+  "/images/birthday/romantic-birthday-cake.jpg": {
+    "base": "/images/optimized/birthday-romantic-birthday-cake",
+    "widths": [
+      512
+    ],
+    "bytes": 52103
+  },
+  "/images/fromme/2.jpeg": {
+    "base": "/images/optimized/fromme-2",
+    "widths": [
+      480,
+      899
+    ],
+    "bytes": 143990
+  }
+}

@@ -29,6 +29,8 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    /* iPhone held sideways: keep clear of the notch */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
   /* Paper grain over everything, very faint. */
   body::before {
@@ -38,7 +40,6 @@
     z-index: 60;
     pointer-events: none;
     opacity: 0.28;
-    mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   ::selection {
@@ -49,6 +50,9 @@
     outline: 2px solid var(--color-gold-deep);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  button {
+    touch-action: manipulation; /* no double-tap zoom on quick taps */
   }
   button:not(:disabled) {
     cursor: pointer;
@@ -83,10 +87,8 @@
       box-shadow 0.35s ease,
       background-color 0.35s ease;
   }
-  .btn-primary:hover:not(:disabled) {
-    transform: translateY(-2px);
+  .btn-primary:active:not(:disabled) {
     background: #4d3c40;
-    box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(197 164 109 / 0.6);
   }
   .btn-primary:disabled {
     opacity: 0.6;
@@ -110,9 +112,20 @@
       background-color 0.3s ease,
       border-color 0.3s ease;
   }
-  .btn-ghost:hover {
+  .btn-ghost:active {
     background: var(--color-blush);
-    border-color: var(--color-gold);
+  }
+  /* Only where a pointer really hovers: on a phone the hover look would stay after a tap. */
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #4d3c40;
+      box-shadow: var(--shadow-card), inset 0 0 0 1px rgb(197 164 109 / 0.6);
+    }
+    .btn-ghost:hover {
+      background: var(--color-blush);
+      border-color: var(--color-gold);
+    }
   }
   .paper {
     background-color: #fffaf3;
@@ -239,8 +252,13 @@
     text-transform: uppercase;
     transition: background-color 0.3s ease;
   }
-  .nav-btn:hover {
-    background: rgb(244 221 226 / 0.7);
+  .nav-btn:active {
+    background: var(--color-blush);
+  }
+  @media (hover: hover) {
+    .nav-btn:hover {
+      background: rgb(244 221 226 / 0.7);
+    }
   }
 }
 

@@ -41,8 +41,8 @@ export const birthdayContent = {
     ],
     signature: `With all my love, your husband, ${husbandName}`,
     image: {
-      src: "/images/placeholders/birthday-placeholder.jpg",
-      alt: "A birthday cake in soft pink and white, ringed with red berries, with one candle lit for you",
+      src: "/images/birthday/romantic-birthday-cake.jpg",
+      alt: "A small ivory birthday cake crowned with soft pink and ivory roses, with one pink candle lit for you",
       isPlaceholder: false,
     },
   },

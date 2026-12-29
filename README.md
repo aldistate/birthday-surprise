@@ -52,20 +52,22 @@ time."*) sudah terpasang, dan juga bisa diubah di file yang sama.
 Panduan foto & musik (lokasi, ukuran, lisensi placeholder, cara mengganti):
 **[docs/ASSET-GUIDE.md](docs/ASSET-GUIDE.md)**.
 
-Setelah mengedit, jalankan `npm test`: tes akan memberi tahu jika ada path foto/musik yang
+Setelah menambah atau mengganti foto, jalankan `npm run images` (membuat salinan kecil untuk HP; foto asli
+tidak diubah). Setelah mengedit apa pun, jalankan `npm test`: tes akan memberi tahu jika ada path foto/musik yang
 salah atau teks `[kurung siku]` yang belum selesai.
 
 ## Pengujian
 
 ```bash
-npm test            # 64 unit/component test (Vitest + Testing Library)
-npm run test:e2e    # 16 browser test di Microsoft Edge (Playwright): 8 skenario × ukuran HP & desktop
+npm test            # 71 unit/component test (Vitest + Testing Library)
+npm run test:e2e    # 40 browser test (Playwright): 8 skenario × HP & desktop di Edge, 12 skenario iPhone di Edge & WebKit
 ```
 
-Tes browser memakai Microsoft Edge yang terpasang di komputer (`channel: 'msedge'`) dan
-membangun versi produksi terlebih dahulu. Tes ini menelusuri seluruh perjalanan
+Tes browser memakai Microsoft Edge yang terpasang di komputer (`channel: 'msedge'`) dan WebKit, mesin
+yang juga dipakai Safari (sekali saja: `npx playwright install webkit`), dan membangun versi produksi
+terlebih dahulu. WebKit di Windows bukan Safari di iPhone sungguhan, jadi tetap coba sekali di iPhone. Tes ini menelusuri seluruh perjalanan
 (amplop → lilin → galeri & lightbox → timeline → kartu → surat → penutup), refresh,
-double-tap, layar 360 px (nama/caption/kartu yang panjang), foto/musik yang hilang, chapter yang
+double-tap, ukuran layar iPhone (320–430 px, tegak dan miring), layar 360 px (nama/caption/kartu yang panjang), foto/musik yang hilang, chapter yang
 gagal dimuat, dan mode *reduced motion*.
 Screenshot tiap chapter tersimpan di `test-results/screens/`.
 
@@ -109,9 +111,12 @@ src/
   hooks/useTypewriter.js     efek mesin tik
   lib/                       penyimpanan progres, helper animasi
 public/images/placeholders/  foto sementara
-public/images/memories/      foto pribadi Anda
+public/images/fromme/        foto pribadi Anda
+public/images/birthday/      foto kue Chapter 2
+public/images/optimized/     salinan kecil untuk HP (dibuat oleh npm run images)
 public/music/                musik
-e2e/                         tes browser (Edge)
+scripts/optimize-images.mjs  pembuat salinan kecil foto
+e2e/                         tes browser (Edge dan WebKit)
 docs/                        desain, rencana implementasi, panduan aset
 ```
 

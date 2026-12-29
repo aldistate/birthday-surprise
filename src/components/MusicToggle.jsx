@@ -12,10 +12,10 @@ export default function MusicToggle() {
       data-music-toggle
       onClick={toggle}
       aria-label={playing ? 'Pause music' : 'Play music'}
-      className="fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-50 flex h-11 items-center gap-2 rounded-full border border-gold/40 bg-cream/85 px-3.5 text-cocoa shadow-[var(--shadow-soft)] backdrop-blur-md transition-colors hover:bg-blush/80"
+      className="fixed right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,calc(env(safe-area-inset-top)+0.5rem))] z-50 flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-gold/40 bg-cream/95 text-cocoa shadow-[var(--shadow-soft)] transition-colors hover:bg-blush active:bg-blush sm:w-auto sm:px-3.5"
     >
       {playing ? <Pause aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} /> : <Music2 aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />}
-      <span aria-hidden="true" className="flex h-3.5 items-end gap-[3px]">
+      <span aria-hidden="true" className="hidden h-3.5 items-end gap-[3px] sm:flex">
         {[0, 0.25, 0.5].map((delay) => (
           <span
             key={delay}

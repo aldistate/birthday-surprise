@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { birthdayContent as c } from './birthday-content';
+import manifest from './image-manifest.json';
 
 // Exact, case-sensitive match per path segment: Windows ignores case, Netlify does not.
 const existsInPublic = (p) => {
@@ -48,6 +49,11 @@ describe('birthday content config', () => {
   it('every configured image exists in public/', () => {
     const missing = allImages().filter((p) => !p.startsWith('/images/') || !existsInPublic(p));
     expect(missing).toEqual([]);
+  });
+
+  it('every photo has up-to-date small copies for phones (failing? run: npm run images)', () => {
+    const upToDate = (p) => manifest[p]?.bytes === fs.statSync(path.join('public', p)).size && manifest[p].widths.every((w) => existsInPublic(`${manifest[p].base}-${w}.webp`));
+    expect(allImages().filter((p) => !upToDate(p))).toEqual([]);
   });
 
   it('gallery items are complete and have unique ids', () => {

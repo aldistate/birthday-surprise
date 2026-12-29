@@ -9,7 +9,10 @@ Tidak perlu mengubah komponen React, styling, atau layout.
 public/
 ├── images/
 │   ├── placeholders/      ← foto sementara (cover-placeholder.jpg tetap dipakai untuk pratinjau link: ganti isinya, jangan dihapus)
-│   └── memories/          ← taruh foto pribadi Anda di sini
+│   ├── birthday/          ← foto kue Chapter 2 (romantic-birthday-cake.jpg)
+│   ├── fromme/            ← foto pribadi yang sekarang dipakai
+│   ├── memories/          ← tempat lain untuk foto pribadi
+│   └── optimized/         ← salinan kecil untuk HP, dibuat otomatis; jangan diedit manual
 └── music/
     └── placeholder-melody.wav   ← musik sementara; taruh lagu Anda di sini
 ```
@@ -18,6 +21,9 @@ Path di konfigurasi selalu diawali `/` dan **tanpa** kata `public`, contoh:
 file `public/images/memories/foto-kami-01.jpg` → ditulis `"/images/memories/foto-kami-01.jpg"`.
 
 ## Daftar foto placeholder
+
+Saat ini website hanya memakai `cover-placeholder.jpg` (pratinjau link). Yang lain sudah diganti foto pribadi
+dan disimpan sebagai cadangan; kolom "Dipakai di" menunjukkan tempat asalnya.
 
 Semua foto sementara diunduh dari **Unsplash** pada 21 Desember 2026, hanya foto
 gratis (bukan Unsplash+), dan tidak menampilkan wajah yang bisa dikenali.
@@ -29,7 +35,7 @@ sejenis Unsplash. Silakan cek ulang halaman tiap foto bila ingin memastikan.
 | File | Dipakai di | Isi foto | Fotografer | Sumber |
 |---|---|---|---|---|
 | `cover-placeholder.jpg` (1200×630) | gambar pratinjau saat link dibagikan (`og:image`) | peony pink | Nic Berlin | [Unsplash](https://unsplash.com/photos/a-close-up-of-a-bunch-of-pink-flowers-jPD9YpQ_31I) |
-| `birthday-placeholder.jpg` | Chapter 2, kartu ucapan | kue ulang tahun dengan lilin | Diliara Garifullina | [Unsplash](https://unsplash.com/photos/white-and-pink-covered-cake-with-lightened-candle-gK297xpY6os) |
+| `birthday-placeholder.jpg` | tidak dipakai lagi (dulu Chapter 2), disimpan sebagai cadangan | kue ulang tahun dengan lilin | Diliara Garifullina | [Unsplash](https://unsplash.com/photos/white-and-pink-covered-cake-with-lightened-candle-gK297xpY6os) |
 | `memory-placeholder-01.jpg` | Chapter 3, galeri | peony dalam vas kaca | Patrick Langwallner | [Unsplash](https://unsplash.com/photos/pink-flowers-in-clear-glass-vase-ti4M507Rac0) |
 | `memory-placeholder-02.jpg` | Chapter 3, galeri | amplop berisi bunga kering | Jess moe | [Unsplash](https://unsplash.com/photos/white-flowers-on-brown-clay-pot-PbUzvmAmXmk) |
 | `memory-placeholder-03.jpg` | Chapter 3, galeri | foto-foto instan (polaroid) | Rirri | [Unsplash](https://unsplash.com/photos/white-picture-frame-on-white-table-p_swqcXUc1k) |
@@ -41,6 +47,18 @@ sejenis Unsplash. Silakan cek ulang halaman tiap foto bila ingin memastikan.
 
 Foto placeholder otomatis diberi label kecil **"Placeholder photo"**. Label itu hilang
 sendiri begitu `isPlaceholder` diubah menjadi `false`.
+
+## Foto kue Chapter 2
+
+`public/images/birthday/romantic-birthday-cake.jpg` (512×640) dibuat khusus untuk website ini pada
+29 Desember 2026, bukan foto stok dan bukan foto kue sungguhan. Gambar ini dihasilkan oleh model AI
+terbuka **LCM Dreamshaper v7** (versi OpenVINO, lisensi MIT) yang berjalan di komputer sendiri, tanpa
+layanan online dan tanpa memakai foto pribadi. Langkahnya: model membuat beberapa kandidat, satu dipilih,
+latarnya dicerahkan dan lilinnya disketsa, lalu model melukis ulang semuanya agar menyatu.
+
+Keterbatasan: ukurannya cukup tajam untuk polaroid selebar 210 px di iPhone, tetapi terlalu kecil untuk
+dipakai sebagai gambar layar penuh. Jika nanti ada foto kue sungguhan untuk istri Anda, foto itu bisa
+menggantikannya lewat langkah di bawah.
 
 ## Cara mengganti foto
 
@@ -66,8 +84,13 @@ sendiri begitu `isPlaceholder` diubah menjadi `false`.
    ```
 
    Di timeline (Chapter 4), `image: null` berarti item tersebut tanpa foto.
-4. Jalankan `npm test`. Tes konten akan **gagal** dan menyebut nama file jika ada
-   path yang salah ketik atau file yang belum disalin, sebelum istri Anda melihatnya.
+4. Jalankan `npm run images`. Perintah ini membuat salinan WebP kecil (480, 1080, dan 1600 px) di
+   `public/images/optimized/` dan daftarnya di `src/data/image-manifest.json`. Semuanya berjalan di
+   komputer Anda; foto asli hanya dibaca, tidak diubah, dan tidak dikirim ke mana pun.
+   Foto iPhone berformat `.HEIC` harus diekspor dulu menjadi JPG.
+   Ulangi setiap kali menambah atau mengganti foto, termasuk jika nama filenya tetap sama.
+5. Jalankan `npm test`. Tes konten akan **gagal** dan menyebut nama file jika ada
+   path yang salah ketik, file yang belum disalin, atau salinan kecil yang belum diperbarui, sebelum istri Anda melihatnya.
    (Jika terlewat pun, website menampilkan kotak bunga lembut, bukan ikon gambar rusak.)
 
 Menambah atau menghapus foto galeri dan kartu "Things I Love About You" cukup dengan
@@ -84,8 +107,8 @@ menambah/menghapus item di array-nya; layout menyesuaikan sendiri. Pastikan seti
 | Pratinjau link (`cover-placeholder.jpg`) | 1200×630 | tepat 1200×630 |
 
 - Format: **JPG** (kualitas 70–80%) untuk foto; WebP juga bisa.
-- Usahakan tiap foto **di bawah ~400 KB** agar cepat dibuka di HP. Foto langsung dari
-  kamera HP (3–8 MB) sebaiknya dikecilkan dulu, misalnya dengan [Squoosh](https://squoosh.app).
+- Foto langsung dari kamera HP (3–12 MB) boleh dipakai apa adanya: `npm run images` membuat salinan
+  kecilnya, dan HP hanya mengunduh salinan itu. Foto asli hanya dipakai jika salinannya gagal dimuat.
 - Wajah sebaiknya berada di tengah/atas foto, karena polaroid dan bingkai lengkung
   memotong bagian pinggir.
 - Gambar pratinjau link diatur di `index.html` (`og:image`). Jika ingin memakai foto lain,
@@ -101,12 +124,14 @@ menambah/menghapus item di array-nya; layout menyesuaikan sendiri. Pastikan seti
   1. Salin lagu Anda ke `public/music/`, misalnya `lagu-kita.mp3`.
   2. Ubah `music.src` di konfigurasi menjadi `'/music/lagu-kita.mp3'`.
   3. Atur `music.volume` (0–1). Default 0.35 agar lembut. Di iPhone/iPad nilai ini diabaikan oleh iOS;
-     volume mengikuti tombol volume perangkat.
+     volume mengikuti tombol volume perangkat. Karena itu pilih rekaman yang memang lembut,
+     atau kecilkan volumenya di aplikasi audio sebelum disalin.
 - Format: **MP3** 128–192 kbps (paling kompatibel, termasuk iPhone); usahakan < 5 MB.
   Lagu diputar berulang (loop).
 - Gunakan lagu yang memang boleh Anda pakai: rekaman milik sendiri, lagu berlisensi bebas,
   atau lagu yang sudah Anda beli/izinkan. Website yang dipublikasikan dapat diakses publik.
 - Musik **tidak** pernah diputar otomatis sebelum ada interaksi: mulai saat amplop dibuka
   (atau saat sentuhan pertama setelah refresh). Jika istri menekan pause, pilihan itu diingat.
+- Musik berhenti sementara saat Safari ditutup atau berpindah aplikasi, lalu lanjut saat halaman dibuka lagi.
 - Matikan musik sepenuhnya dengan `music: { src: '', volume: 0.35 }`; tombol musik akan hilang.
   Jika file tidak ditemukan, tombol musik juga hilang sendiri dan website tetap berjalan.

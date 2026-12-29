@@ -15,6 +15,7 @@ export default function Letter({ number, title }) {
   const [animate] = useState(() => !prefersReducedMotion());
   const { shown, done, skip } = useTypewriter(BODY, { speed: 32, enabled: animate });
   const typed = shown.split('\n\n');
+  const restOfWord = BODY.slice(shown.length).match(/^\S*/)[0];
   const letterRef = useRef(null);
   const skipToEnd = () => {
     skip();
@@ -53,7 +54,13 @@ export default function Letter({ number, title }) {
               {typed.map((p, i) => (
                 <p key={i}>
                   {p}
-                  {!done && i === typed.length - 1 && <span className="caret ml-0.5 inline-block h-[1em] w-px translate-y-[0.15em] bg-rose-deep" />}
+                  {!done && i === typed.length - 1 && (
+                    <>
+                      {/* both keep the line breaks steady: the caret takes no space, the rest of the word already does */}
+                      <span className="caret absolute ml-0.5 h-[1em] w-px translate-y-[0.15em] bg-rose-deep" />
+                      <span className="invisible">{restOfWord}</span>
+                    </>
+                  )}
                 </p>
               ))}
             </div>

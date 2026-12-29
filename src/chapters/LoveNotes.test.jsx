@@ -14,6 +14,7 @@ describe('Chapter 5 — Things I Love About You', () => {
     expect(cards()).toHaveLength(loveReasons.length);
     cards().forEach((c) => expect(c).toHaveAttribute('aria-pressed', 'false'));
     expect(isHidden(screen.getByText(loveReasons[0].message))).toBe(true);
+    expect(screen.getByText(loveReasons[0].message)).not.toBeVisible(); // not only for screen readers: older browsers ignore backface-visibility
   });
 
   it('flips a card to reveal its note, and back again', () => {

@@ -8,8 +8,8 @@ export default function ChapterNav() {
   const n = chapter + 1;
 
   return (
-    <nav aria-label="Chapters" className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/25 bg-cream/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-3xl items-center gap-2 px-3 py-2.5 sm:gap-4 sm:px-6">
+    <nav aria-label="Chapters" className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/25 bg-cream px-[env(safe-area-inset-left)] pb-[env(safe-area-inset-bottom)]">
+      <div className="mx-auto flex max-w-3xl items-center gap-2 px-3 py-2 sm:gap-4 sm:py-2.5 sm:px-6">
         <div className="w-11 shrink-0 sm:w-36">
           <button type="button" onClick={prev} aria-label="Previous chapter" className="nav-btn">
             <ChevronLeft aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
@@ -18,7 +18,7 @@ export default function ChapterNav() {
         </div>
 
         <div className="min-w-0 flex-1 text-center">
-          <p className="eyebrow !text-[0.6rem]">
+          <p className="eyebrow !text-[0.6875rem]">
             <span aria-hidden="true">
               {roman(n)} &middot; {roman(total)}
             </span>

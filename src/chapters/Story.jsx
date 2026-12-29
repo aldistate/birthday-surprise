@@ -17,7 +17,7 @@ export default function Story({ number, title }) {
           const last = i === timeline.length - 1;
           return (
             <motion.li
-              key={item.id}
+              key={i} // several items share an id
               className="relative pb-14 pl-12 last:pb-4 md:grid md:grid-cols-2 md:gap-20 md:pl-0"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -43,6 +43,7 @@ export default function Story({ number, title }) {
                     src={item.image.src}
                     alt={item.image.alt}
                     isPlaceholder={item.image.isPlaceholder}
+                    sizes="(min-width: 480px) 384px, 78vw"
                     className={`mt-5 aspect-[4/3] max-w-sm rounded-xl bg-blush/40 shadow-[var(--shadow-soft)] ring-1 ring-gold/20 ${left ? 'md:ml-auto' : ''}`}
                   />
                 )}

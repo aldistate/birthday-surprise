@@ -22,10 +22,11 @@ export default function Memories({ number, title }) {
     <section className="mx-auto min-h-dvh max-w-5xl px-5 pb-40 pt-20">
       <ChapterHeader number={number} title={title} subtitle="Tap any photo to see it up close." />
 
-      <ul className="mx-auto mt-14 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 md:grid-cols-3 md:gap-y-14 lg:gap-x-12">
+      <ul className="mx-auto mt-12 grid gap-y-10 sm:mt-14 sm:grid-cols-2 sm:gap-x-8 md:grid-cols-3 md:gap-y-14 lg:gap-x-12">
         {gallery.map((item, i) => (
           <motion.li
             key={item.id}
+            className="w-[86%] even:ml-auto sm:w-auto sm:even:ml-0"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
@@ -36,13 +37,13 @@ export default function Memories({ number, title }) {
               type="button"
               onClick={() => setOpenIndex(i)}
               aria-label={`View photo: ${item.caption}`}
-              className="polaroid relative block w-full !pb-3 text-left transition-transform duration-500 ease-out hover:!rotate-0 hover:-translate-y-1.5"
+              className="polaroid relative block w-full !pb-3 text-left transition-transform duration-500 ease-out active:scale-[0.98] hover:!rotate-0 hover:-translate-y-1.5"
               style={{ rotate: `${TILTS[i % TILTS.length]}deg` }}
             >
               <span aria-hidden="true" className={`absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-3 shadow-sm ${TAPES[i % 2]}`} />
-              <Photo src={item.image} alt={item.alt ?? item.caption} isPlaceholder={item.isPlaceholder} className="aspect-[4/5] bg-blush/40" />
-              <span className="mt-3 block min-h-[2.6em] px-1 font-serif text-[15px] italic leading-snug text-cocoa line-clamp-2 sm:text-lg">{item.caption}</span>
-              {item.date && <span className="mt-1 block px-1 text-[10px] uppercase tracking-[0.25em] text-gold-deep">{item.date}</span>}
+              <Photo src={item.image} alt={item.alt ?? item.caption} isPlaceholder={item.isPlaceholder} priority={i === 0} sizes="(min-width: 768px) 280px, (min-width: 640px) 45vw, 77vw" className="aspect-[4/5] bg-blush/40" />
+              <span className="mt-3 block px-1 font-serif text-lg italic leading-snug text-cocoa sm:min-h-[2.6em]">{item.caption}</span>
+              {item.date && <span className="mt-1 block px-1 text-[11px] uppercase tracking-[0.2em] text-gold-deep">{item.date}</span>}
             </button>
           </motion.li>
         ))}

@@ -31,7 +31,7 @@ function WaxSeal() {
 function Envelope({ open }) {
   return (
     <motion.div
-      className="relative mx-auto aspect-[10/7] w-[min(78vw,340px)]"
+      className="relative mx-auto aspect-[10/7] w-[min(78vw,40svh)] sm:w-[min(78vw,340px)]"
       style={{ perspective: 1100 }}
       animate={open ? { y: 24 } : { y: [0, -6, 0] }}
       transition={open ? { duration: 0.9, ease: EASE } : { duration: 6, repeat: Infinity, ease: 'easeInOut' }}
@@ -47,7 +47,7 @@ function Envelope({ open }) {
         animate={open ? { y: '-46%' } : { y: '0%' }}
         transition={{ delay: 0.85, duration: 1, ease: EASE }}
       >
-        <span className="eyebrow !text-[0.55rem]">just for you</span>
+        <span className="eyebrow !text-[0.6875rem]">just for you</span>
         <Divider className="!h-4 !w-24" />
         <span className="font-serif text-lg italic text-rose-deep">with all my love</span>
       </motion.div>
@@ -122,7 +122,7 @@ export default function Invitation() {
   });
 
   return (
-    <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,#fbe9ee_0%,transparent_65%)] px-6 pb-14 pt-20 text-center">
+    <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,#fbe9ee_0%,transparent_65%)] -mx-[env(safe-area-inset-left)] px-[calc(env(safe-area-inset-left)+1.5rem)] pb-6 pt-[calc(env(safe-area-inset-top)+4rem)] text-center sm:pb-14 sm:pt-20">
       <FloatingPetals count={14} />
       <FloralSprig className="pointer-events-none absolute -left-4 -top-4 w-32 opacity-70 sm:w-44" />
       <FloralSprig className="pointer-events-none absolute -bottom-4 -right-4 w-32 rotate-180 opacity-70 sm:w-44" />
@@ -134,23 +134,23 @@ export default function Invitation() {
         ref={headingRef}
         id="chapter-heading"
         tabIndex={-1}
-        className="mt-4 font-serif text-5xl font-medium italic leading-[1.05] text-cocoa outline-none sm:text-6xl md:text-7xl"
+        className="mt-[2svh] text-balance font-serif text-[clamp(2.25rem,7svh,3rem)] font-medium italic leading-[1.05] text-cocoa outline-none sm:mt-4 sm:text-6xl md:text-7xl"
         {...rise(0.25)}
       >
         {opening.title}
       </motion.h1>
       <motion.div {...rise(0.4)}>
-        <Divider className="mx-auto mt-5" />
+        <Divider className="mx-auto mt-[2svh] sm:mt-5" />
       </motion.div>
 
-      <motion.div className="mt-10 w-full" {...rise(0.55)}>
+      <motion.div className="mt-[3svh] w-full sm:mt-10" {...rise(0.55)}>
         <Envelope open={open} />
       </motion.div>
 
-      <motion.p className="mt-12 max-w-xs text-balance font-serif text-xl italic leading-snug text-cocoa-soft sm:max-w-sm sm:text-2xl" {...rise(0.75)}>
+      <motion.p className="mt-[3svh] max-w-xs text-balance font-serif text-xl italic leading-snug text-cocoa-soft sm:mt-12 sm:max-w-sm sm:text-2xl" {...rise(0.75)}>
         {opening.message}
       </motion.p>
-      <motion.div className="mt-8" {...rise(0.9)}>
+      <motion.div className="mt-[3svh] sm:mt-8" {...rise(0.9)}>
         <button type="button" className="btn-primary" onClick={() => setOpen(true)} disabled={open}>
           {opening.buttonLabel}
         </button>

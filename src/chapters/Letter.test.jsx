@@ -25,6 +25,17 @@ describe('Chapter 6 — A Letter from My Heart', () => {
     expect(skip()).toBeInTheDocument();
   });
 
+  it('keeps room for the word being typed, so it never jumps to the next line half-written', () => {
+    vi.useFakeTimers();
+    setup();
+    const words = letter.paragraphs.join('\n\n').split(/\s+/);
+    for (let i = 0; i < 12; i++) {
+      act(() => vi.advanceTimersByTime(96));
+      const text = [...typed().querySelectorAll('p')].map((p) => p.textContent).join('\n\n');
+      expect(words).toContain(text.split(/\s+/).at(-1) || words[0]);
+    }
+  });
+
   it('skip shows the whole letter at once', () => {
     vi.useFakeTimers();
     setup();

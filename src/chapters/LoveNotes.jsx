@@ -7,6 +7,9 @@ import ChapterHeader from '../components/ChapterHeader';
 const { loveReasons } = birthdayContent;
 const pad = (n) => String(n).padStart(2, '0');
 
+// backface-visibility alone leaves the secret readable (mirrored) wherever 3D is missing; swap the faces when the card is edge-on.
+const side = (shown) => ({ visibility: shown ? 'visible' : 'hidden', transition: 'visibility 0s linear 0.1s, box-shadow 0.15s' });
+
 function NoteCard({ n, message, open, onToggle }) {
   return (
     <button type="button" aria-pressed={open} onClick={onToggle} className="group block h-full w-full rounded-2xl text-left perspective-[1200px]">
@@ -20,17 +23,18 @@ function NoteCard({ n, message, open, onToggle }) {
         {/* front */}
         <span
           aria-hidden={open}
-          className="relative flex aspect-[3/4] w-full min-w-0 flex-col items-center justify-between self-stretch rounded-2xl [grid-area:1/1] sm:aspect-[4/5] bg-gradient-to-br from-blush via-[#f8e7eb] to-[#efd0d8] p-5 shadow-[var(--shadow-soft)] ring-1 ring-gold/30 backface-hidden transition-shadow group-hover:shadow-[var(--shadow-card)]"
+          style={side(!open)}
+          className="relative flex aspect-[3/4] w-full min-w-0 flex-col items-center justify-between self-stretch rounded-2xl [grid-area:1/1] sm:aspect-[4/5] bg-gradient-to-br from-blush via-[#f8e7eb] to-[#efd0d8] p-4 shadow-[var(--shadow-soft)] ring-1 ring-gold/30 backface-hidden transition-shadow group-hover:shadow-[var(--shadow-card)]"
         >
           <span className="sr-only">Love note {n}, tap to reveal</span>
-          <span aria-hidden="true" className="eyebrow !text-[0.6rem]">
+          <span aria-hidden="true" className="eyebrow !text-[0.6875rem]">
             No.
           </span>
           <span aria-hidden="true" className="flex flex-col items-center">
             <span className="font-serif text-5xl font-medium text-cocoa lining-nums sm:text-6xl">{pad(n)}</span>
             <Heart className="mt-2 h-4 w-4 text-rose" strokeWidth={1.4} fill="currentColor" />
           </span>
-          <span aria-hidden="true" className="text-[10px] uppercase tracking-[0.25em] text-cocoa">
+          <span aria-hidden="true" className="text-center text-[11px] uppercase tracking-[0.15em] text-cocoa sm:tracking-[0.25em]">
             Tap to reveal
           </span>
           <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-xl border border-gold/40" />
@@ -39,7 +43,8 @@ function NoteCard({ n, message, open, onToggle }) {
         {/* back */}
         <span
           aria-hidden={!open}
-          className="paper flex w-full min-w-0 rotate-y-180 flex-col items-center justify-center self-stretch rounded-2xl p-5 text-center [grid-area:1/1] shadow-[var(--shadow-card)] ring-1 ring-gold/30 backface-hidden"
+          style={side(open)}
+          className="paper flex w-full min-w-0 rotate-y-180 flex-col items-center justify-center self-stretch rounded-2xl px-3.5 py-5 text-center [grid-area:1/1] sm:p-5 shadow-[var(--shadow-card)] ring-1 ring-gold/30 backface-hidden"
         >
           <span className="sr-only">Love note {n}:</span>{' '}
           <span className="font-serif text-[1.05rem] italic leading-snug text-cocoa sm:text-xl">{message}</span>

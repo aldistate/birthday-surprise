@@ -13,7 +13,7 @@ export default function ChapterHeader({ number, title, subtitle }) {
   return (
     <header className="text-center">
       <p className="eyebrow">Chapter {roman(number)}</p>
-      <h1 ref={ref} id="chapter-heading" tabIndex={-1} className="mt-3 font-serif text-4xl font-medium leading-tight text-cocoa outline-none sm:text-5xl md:text-6xl">
+      <h1 ref={ref} id="chapter-heading" tabIndex={-1} className="mt-3 text-balance font-serif text-4xl font-medium leading-tight text-cocoa outline-none sm:text-5xl md:text-6xl">
         {title}
       </h1>
       <Divider className="mx-auto mt-5" />

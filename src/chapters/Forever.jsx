@@ -20,7 +20,7 @@ export default function Forever({ number, title }) {
   const { goTo, restart } = useExperience();
 
   return (
-    <section className="relative min-h-dvh overflow-hidden bg-[linear-gradient(180deg,var(--color-cream)_0%,#fcf0f2_35%,var(--color-blush)_100%)] px-5 pb-40 pt-20 text-center">
+    <section className="relative min-h-dvh overflow-hidden bg-[linear-gradient(180deg,var(--color-cream)_0%,#fcf0f2_35%,var(--color-blush)_100%)] -mx-[env(safe-area-inset-left)] px-[calc(env(safe-area-inset-left)+1.25rem)] pb-40 pt-20 text-center">
       <FloatingPetals count={18} />
       <div className="relative">
         <ChapterHeader number={number} title={title} />
@@ -32,6 +32,8 @@ export default function Forever({ number, title }) {
               src={finalMessage.image.src}
               alt={finalMessage.image.alt}
               isPlaceholder={finalMessage.image.isPlaceholder}
+              priority
+              sizes="(min-width: 440px) 290px, 66vw"
               className="aspect-[3/4] rounded-t-full bg-blush/40 shadow-[var(--shadow-card)] ring-1 ring-gold/40"
             />
           </motion.figure>

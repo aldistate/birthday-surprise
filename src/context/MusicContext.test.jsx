@@ -28,6 +28,10 @@ const setup = (src = '/music/song.mp3') =>
       <button type="button">elsewhere</button>
     </MusicProvider>,
   );
+const leaveSafari = (hidden) => {
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(hidden);
+  document.dispatchEvent(new Event('visibilitychange'));
+};
 const elsewhere = () => fireEvent.click(screen.getByText('elsewhere'));
 
 describe('background music', () => {
@@ -65,6 +69,28 @@ describe('background music', () => {
     await act(async () => elsewhere());
     expect(play).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Play music' })).toBeInTheDocument();
+  });
+
+  it('rests while she is in another app, and carries on when she returns', async () => {
+    setup();
+    await act(async () => elsewhere());
+    await act(async () => leaveSafari(true));
+    expect(pause).toHaveBeenCalledTimes(1);
+    await act(async () => leaveSafari(false));
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('button', { name: 'Pause music' })).toBeInTheDocument();
+  });
+
+  it('does not start by itself when she returns to a song she never started or paused', async () => {
+    setup();
+    await act(async () => leaveSafari(true));
+    await act(async () => leaveSafari(false));
+    expect(play).not.toHaveBeenCalled();
+    await act(async () => elsewhere());
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Pause music' })));
+    await act(async () => leaveSafari(true));
+    await act(async () => leaveSafari(false));
+    expect(play).toHaveBeenCalledTimes(1);
   });
 
   it('hides the control when the music file cannot load', () => {

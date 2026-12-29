@@ -59,6 +59,23 @@ export function MusicProvider({ src, volume = 0.35, children }) {
     return () => events.forEach((e) => document.removeEventListener(e, onFirstGesture, true));
   }, [src, play]);
 
+  // iPhones keep the song playing after she leaves Safari, so rest until she returns.
+  useEffect(() => {
+    let resume = false;
+    const onVisibilityChange = () => {
+      const audio = audioRef.current;
+      if (document.hidden) {
+        resume = Boolean(audio && !audio.paused);
+        if (resume) audio.pause();
+      } else if (resume) {
+        resume = false;
+        play();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [play]);
+
   const value = useMemo(() => ({ status, toggle }), [status, toggle]);
 
   return (

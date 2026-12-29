@@ -58,7 +58,7 @@ export default function Lightbox({ items, index, onClose, onIndexChange }) {
       role="dialog"
       aria-modal="true"
       aria-label="Photo viewer"
-      className="fixed inset-0 z-[70] flex flex-col bg-[#3b2e31]/95 text-cream backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex flex-col bg-[#3b2e31]/95 px-[env(safe-area-inset-left)] text-cream backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -99,8 +99,10 @@ export default function Lightbox({ items, index, onClose, onIndexChange }) {
               src={item.image}
               alt={item.alt ?? item.caption}
               isPlaceholder={item.isPlaceholder}
-              className="max-h-full max-w-full rounded-sm shadow-2xl"
-              imgClassName="pointer-events-none !h-auto !w-auto max-h-[calc(100dvh-12rem)] max-w-full select-none object-contain"
+              priority
+              sizes="(min-width: 768px) 1000px, 77vw" // on phones the same copy the gallery already loaded
+              className="h-full w-full"
+              imgClassName="pointer-events-none select-none object-contain"
             />
           </motion.div>
         </AnimatePresence>
@@ -111,8 +113,8 @@ export default function Lightbox({ items, index, onClose, onIndexChange }) {
         )}
       </div>
 
-      <div className="px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-4 text-center">
-        <p className="mx-auto max-w-xl text-balance font-serif text-2xl italic leading-snug">{item.caption}</p>
+      <div className="px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 text-center sm:pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+        <p className="mx-auto max-w-xl text-balance font-serif text-xl italic leading-snug sm:text-2xl">{item.caption}</p>
         {item.date && <p className="mt-2 text-xs uppercase tracking-[0.3em] text-blush">{item.date}</p>}
       </div>
     </motion.div>
