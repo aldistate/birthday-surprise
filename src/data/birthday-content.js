@@ -51,7 +51,7 @@ export const birthdayContent = {
     {
       id: "memory-01",
       image: "/images/fromme/ragunan.jpeg",
-      alt: "Pink peonies in a glass vase",
+      alt: "A couple holding hands while walking through a zoo",
       caption:
         "Ini kita pertama kali ke jakarta, dan kamu pingin banget ke ragunan. Aku seneng banget bisa nemenin kamu kesana, dan aku seneng banget bisa liat kamu senyum-senyum sendiri waktu kita liat hewan-hewan lucu disana.",
       date: "09 Desember 2023",
@@ -59,43 +59,48 @@ export const birthdayContent = {
     },
     {
       id: "memory-02",
-      image: "/images/placeholders/memory-placeholder-02.jpg",
-      alt: "An envelope holding a bunch of dried flowers",
-      caption: "[Caption — a note you kept]",
-      date: "[Month Year]",
-      isPlaceholder: true,
+      image: "/images/fromme/gunung 2.jpeg",
+      alt: "A mountain landscape at sunrise",
+      caption:
+        "Ini kita pertama kali naik gunung bareng, dan kamu seneng banget. Aku seneng banget bisa nemenin kamu kesana walaupun kita sempat kecapean, tapi semua terbayarkan ketika kita sampai di atas.",
+      date: "15 Juni 2023",
+      isPlaceholder: false,
     },
     {
       id: "memory-03",
-      image: "/images/placeholders/memory-placeholder-03.jpg",
-      alt: "Instant photos scattered on a table",
-      caption: "[Caption — a day you never want to forget]",
-      date: null,
-      isPlaceholder: true,
+      image: "/images/fromme/photobooth.jpeg",
+      alt: "A couple posing in a photobooth with silly props",
+      caption:
+        "Ini kita pertama kali foto bareng di photobooth, dan kamu seneng banget. Aku seneng banget bisa liat kamu senyum-senyum sendiri waktu kita liat hasil fotonya.",
+      date: "24 Desember 2023",
+      isPlaceholder: false,
     },
     {
       id: "memory-04",
-      image: "/images/placeholders/memory-placeholder-04.jpg",
-      alt: "A pink sunset over calm water",
-      caption: "[Caption — your favourite evening together]",
-      date: "[Month Year]",
-      isPlaceholder: true,
+      image: "/images/fromme/foto pas lamaran.jpeg",
+      alt: "engaged couple holding hands in a romantic setting",
+      caption:
+        "Foto ini diambil pas kita lamaran, dan kamu seneng banget. Aku seneng banget bisa liat kamu senyum-senyum sendiri waktu kita liat hasil fotonya.",
+      date: "31 Mei 2025",
+      isPlaceholder: false,
     },
     {
       id: "memory-05",
-      image: "/images/placeholders/memory-placeholder-05.jpg",
-      alt: "Silhouette of a couple dancing on a beach at sunset",
-      caption: "[Caption — the moment you knew]",
-      date: null,
-      isPlaceholder: true,
+      image: "/images/fromme/istri bersama orang tua.jpeg",
+      alt: "A couple posing with family members in a cozy living room",
+      caption:
+        "Foto ini diambil pas kita lamaran sekaligus mengucapkan selamat ulang tahun buat kamu.",
+      date: "31 Mei 2025",
+      isPlaceholder: false,
     },
     {
       id: "memory-06",
-      image: "/images/placeholders/memory-placeholder-06.jpg",
-      alt: "Old handwritten letters beside a candle",
-      caption: "[Caption — a little thing that made her smile]",
-      date: null,
-      isPlaceholder: true,
+      image: "/images/fromme/couple outfit.jpeg",
+      alt: "A couple in matching outfits standing together",
+      caption:
+        "Ini kita pertama kali pakai couple outfit, dan kamu terlihat cantik banget. Aku seneng banget bisa liat kamu senyum-senyum sendiri waktu kita liat hasil fotonya.",
+      date: "29 Juli 2023",
+      isPlaceholder: false,
     },
   ],
 
@@ -103,21 +108,82 @@ export const birthdayContent = {
   timeline: [
     {
       id: "met",
-      date: "[Date]",
+      date: "07 Agustus 2014",
       title: "The Day We Met",
       description:
-        "[A few lines about how you met — where, and what you noticed first.]",
+        "Tolong dong bantu saya untuk menulis deskripsi ini, bahwasanya saya dan istri pertama bertemu pada kelas 1 SMA di sekolah",
       image: null,
     },
     {
       id: "moment",
-      date: "[Date]",
-      title: "[A moment that changed everything]",
-      description: "[What happened, and why it mattered to you both.]",
+      date: "19 Agustus 2015",
+      title: "Foto pertama kita foto ketika acara 17 agustus di sekolah",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto pertama kita berdua ketika acara 17 agustus di sekolah",
       image: {
-        src: "/images/placeholders/memory-placeholder-04.jpg",
-        alt: "A pink sunset over calm water",
-        isPlaceholder: true,
+        src: "/images/fromme/19 Agustus 2015.jpg",
+        alt: "Foto pertama kita foto ketika acara 17 agustus di sekolah",
+        isPlaceholder: false,
+      },
+    },
+    {
+      id: "moment",
+      date: "03 Desember 2017",
+      title: "Foto ketika aku ulang tahun dan kita makan malam bareng",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika aku ulang tahun dan kita makan malam bareng",
+      image: {
+        src: "/images/fromme/03 Desember 2017.jpg",
+        alt: "Foto ketika aku ulang tahun dan kita makan malam bareng",
+        isPlaceholder: false,
+      },
+    },
+    {
+      id: "moment",
+      date: "03 Oktober 2020",
+      title: "Foto ketika kita ke pantai pandan",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita ke pantai pandan",
+      image: {
+        src: "/images/fromme/03 Oktober 2020.jpg",
+        alt: "Foto ketika kita ke pantai pandan",
+        isPlaceholder: false,
+      },
+    },
+    {
+      id: "moment",
+      date: "12 Juli 2021",
+      title: "Foto ketika kita touring ke pantai bugel di tanjung lesung",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kita touring ke pantai bugel di tanjung lesung",
+      image: {
+        src: "/images/fromme/12 Juli 2021.jpg",
+        alt: "Foto ketika kita touring ke pantai bugel di tanjung lesung",
+        isPlaceholder: false,
+      },
+    },
+    {
+      id: "moment",
+      date: "22 Juni 2022",
+      title: "foto ketika kamu wisuda",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kamu wisuda",
+      image: {
+        src: "/images/fromme/22 Juni 2022 2.jpeg",
+        alt: "Foto ketika kamu wisuda",
+        isPlaceholder: false,
+      },
+    },
+    {
+      id: "moment",
+      date: "22 Juni 2022",
+      title: "foto ketika kamu wisuda dan foto bersama keluarga",
+      description:
+        "Tolong bantu saya untuk mengisi deskripsi ini, bahwasanya ini adalah foto ketika kamu wisuda dan foto bersama keluarga",
+      image: {
+        src: "/images/fromme/22 Juni 2022.jpeg",
+        alt: "Foto ketika kamu wisuda dan foto bersama keluarga",
+        isPlaceholder: false,
       },
     },
     {
